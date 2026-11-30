@@ -319,7 +319,7 @@ export default async function AdminDashboardPage() {
                             </span>
                           </td>
                           <td className="px-2 py-2.5 text-center font-bold text-[var(--brand-purple)] dark:text-[var(--brand-yellow)]">
-                            {p.ratingStart}
+                            {p.totalWins}
                           </td>
                           <td className="px-2 py-2.5 text-center">
                             {p.totalMatches}
