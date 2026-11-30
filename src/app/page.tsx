@@ -153,7 +153,13 @@ export default async function HomePage() {
                     href="/standings"
                     className="inline-flex h-10 items-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-4 text-xs font-bold hover:border-[var(--brand-purple)]"
                   >
-                    Bảng xếp hạng chi tiết
+                    Bảng xếp hạng
+                  </Link>
+                  <Link
+                    href="/rules"
+                    className="inline-flex h-10 items-center rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-page)] px-4 text-xs font-bold hover:border-[var(--brand-purple)]"
+                  >
+                    Luật chấp
                   </Link>
                 </div>
               </div>
@@ -380,6 +386,7 @@ export default async function HomePage() {
                   <tr className="border-b border-[var(--border-subtle)] text-[var(--text-muted)]">
                     <th className="py-2 pr-2">#</th>
                     <th className="py-2 pr-3">Tuyển thủ</th>
+                    <th className="px-2 py-2 text-center">Điểm XH</th>
                     <th className="px-2 py-2 text-center">Điểm đạt</th>
                     <th className="px-2 py-2 text-center">Đã đấu</th>
                     <th className="px-2 py-2 text-center">Còn lại</th>
@@ -414,6 +421,9 @@ export default async function HomePage() {
                               ({tm?.name})
                             </span>
                           </Link>
+                        </td>
+                        <td className="px-2 py-2.5 text-center font-semibold text-[var(--brand-blue)] dark:text-[#60a5fa]">
+                          {p.ratingStart}
                         </td>
                         <td className="px-2 py-2.5 text-center font-extrabold text-[var(--brand-purple)] dark:text-[var(--brand-yellow)]">
                           {p.totalWins}

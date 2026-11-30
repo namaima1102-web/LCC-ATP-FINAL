@@ -54,11 +54,12 @@ export function TeamContributionCards({
             <table className="w-full text-left text-xs">
               <thead>
                 <tr className="border-b border-[var(--border-subtle)] bg-[var(--bg-page)] text-[11px] text-[var(--text-muted)]">
-                  <th className="px-2.5 py-1.5">#</th>
+                  <th className="px-2 py-1.5">#</th>
                   <th className="px-2 py-1.5">Thành viên</th>
-                  <th className="px-2 py-1.5 text-center">Đơn</th>
-                  <th className="px-2 py-1.5 text-center">Đôi</th>
-                  <th className="px-2.5 py-1.5 text-center">Tổng</th>
+                  <th className="px-1.5 py-1.5 text-center">XH</th>
+                  <th className="px-1.5 py-1.5 text-center">Đơn</th>
+                  <th className="px-1.5 py-1.5 text-center">Đôi</th>
+                  <th className="px-2 py-1.5 text-center">Tổng</th>
                 </tr>
               </thead>
               <tbody>
@@ -69,7 +70,7 @@ export function TeamContributionCards({
                       key={m.playerId}
                       className="border-b border-[var(--border-subtle)]/50"
                     >
-                      <td className="px-2.5 py-2 text-[var(--text-muted)]">
+                      <td className="px-2 py-2 text-[var(--text-muted)]">
                         {i + 1}
                       </td>
                       <td className="px-2 py-2 font-bold">
@@ -80,21 +81,24 @@ export function TeamContributionCards({
                           {m.fullName}
                         </Link>
                       </td>
-                      <td className="px-2 py-2 text-center">{m.singlesWins}</td>
-                      <td className="px-2 py-2 text-center">{m.doublesWins}</td>
-                      <td className="px-2.5 py-2 text-center font-extrabold text-[var(--brand-purple)] dark:text-[var(--brand-yellow)]">
+                      <td className="px-1.5 py-2 text-center font-semibold text-[var(--brand-blue)] dark:text-[#60a5fa]">
+                        {m.ratingStart}
+                      </td>
+                      <td className="px-1.5 py-2 text-center">{m.singlesWins}</td>
+                      <td className="px-1.5 py-2 text-center">{m.doublesWins}</td>
+                      <td className="px-2 py-2 text-center font-extrabold text-[var(--brand-purple)] dark:text-[var(--brand-yellow)]">
                         {personalTotal}
                       </td>
                     </tr>
                   );
                 })}
                 <tr className="bg-[var(--bg-page)] font-extrabold">
-                  <td className="px-2.5 py-2" colSpan={2}>
+                  <td className="px-2 py-2" colSpan={3}>
                     Điểm đội
                   </td>
-                  <td className="px-2 py-2 text-center">{teamSinglesWins}</td>
-                  <td className="px-2 py-2 text-center">{teamDoublesWins}</td>
-                  <td className="px-2.5 py-2 text-center text-sm text-[var(--brand-purple)] dark:text-[var(--brand-yellow)]">
+                  <td className="px-1.5 py-2 text-center">{teamSinglesWins}</td>
+                  <td className="px-1.5 py-2 text-center">{teamDoublesWins}</td>
+                  <td className="px-2 py-2 text-center text-sm text-[var(--brand-purple)] dark:text-[var(--brand-yellow)]">
                     {teamTotalPoints}
                   </td>
                 </tr>

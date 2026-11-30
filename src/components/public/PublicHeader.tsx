@@ -14,10 +14,10 @@ const PUBLIC_NAV = [
   { href: "/standings", label: "Bảng xếp hạng" },
   { href: "/players", label: "Tuyển thủ" },
   { href: "/calculator", label: "Máy tính chấp" },
+  { href: "/rules", label: "Luật chấp" },
   { href: "/tonight", label: "Tối nay ai đến" },
   { href: "/history", label: "Lịch sử các mùa" },
   { href: "/fund", label: "Quỹ CLB" },
-  { href: "/rules", label: "Luật chấp & Quy định" },
 ];
 
 export function PublicHeader({
