@@ -9,7 +9,8 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 
 const PUBLIC_NAV = [
   { href: "/", label: "Trang chủ" },
-  { href: "/schedule", label: "Lịch & Kết quả" },
+  { href: "/schedule", label: "Lịch thi đấu" },
+  { href: "/results", label: "Kết quả" },
   { href: "/standings", label: "Bảng xếp hạng" },
   { href: "/players", label: "Tuyển thủ" },
   { href: "/calculator", label: "Máy tính chấp" },

@@ -106,14 +106,12 @@ export default async function AdminDashboardPage() {
       standingMatches,
       results,
       ctx.season.settings
-    )
-      .sort(
-        (a, b) =>
-          b.totalWins - a.totalWins ||
-          b.winPct - a.winPct ||
-          a.totalLosses - b.totalLosses
-      )
-      .slice(0, 10);
+    ).sort(
+      (a, b) =>
+        b.totalWins - a.totalWins ||
+        b.winPct - a.winPct ||
+        a.totalLosses - b.totalLosses
+    );
   }
 
   const publishedPeriods =
@@ -271,7 +269,7 @@ export default async function AdminDashboardPage() {
             <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 lg:col-span-6">
               <div className="flex items-center justify-between">
                 <h2 className="text-base font-extrabold">
-                  Top 10 cầu thủ xuất sắc theo tiến độ
+                  Tiến độ tất cả cầu thủ ({topPlayers.length})
                 </h2>
                 <Link
                   href="/admin/progress"

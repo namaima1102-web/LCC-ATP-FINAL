@@ -2,7 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { PublicHeader } from "@/components/public/PublicHeader";
 import { computePeriodProgress, formatDateVN } from "@/lib/domain/progress";
-import { computeTeamStandings } from "@/lib/domain/standings";
+import {
+  computePlayerStats,
+  computeTeamStandings,
+} from "@/lib/domain/standings";
 import { loadPublicSeasonData } from "@/lib/supabase/public-season";
 import season5Seed from "../../seed/season5.json";
 
@@ -74,6 +77,21 @@ export default async function HomePage() {
   const latestResults = [...(data?.results ?? [])]
     .sort((a, b) => b.approvedAt.localeCompare(a.approvedAt))
     .slice(0, 5);
+
+  const teamMap = new Map((data?.teams ?? []).map((t) => [t.id, t]));
+  const allPlayerStats = data
+    ? computePlayerStats(
+        data.players,
+        data.matches,
+        data.results,
+        data.season.settings
+      ).sort(
+        (a, b) =>
+          b.totalWins - a.totalWins ||
+          b.winPct - a.winPct ||
+          a.totalLosses - b.totalLosses
+      )
+    : [];
 
   return (
     <div className="min-h-screen bg-[var(--bg-page)] text-[var(--text-main)]">
@@ -275,10 +293,10 @@ export default async function HomePage() {
               <div className="flex items-center justify-between gap-2">
                 <h2 className="text-base font-extrabold">Kết quả mới nhất</h2>
                 <Link
-                  href="/schedule"
+                  href="/results"
                   className="text-xs font-semibold text-[var(--brand-blue)] hover:underline"
                 >
-                  Tất cả →
+                  Tất cả kết quả →
                 </Link>
               </div>
 
@@ -317,6 +335,89 @@ export default async function HomePage() {
             </section>
           </div>
         </div>
+
+        {/* Tiến độ & thành tích toàn bộ 16 cầu thủ */}
+        {allPlayerStats.length > 0 && (
+          <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="text-base font-extrabold">
+                Tiến độ &amp; Thành tích tất cả cầu thủ ({allPlayerStats.length})
+              </h2>
+              <Link
+                href="/standings"
+                className="text-xs font-semibold text-[var(--brand-blue)] hover:underline"
+              >
+                Xem bảng tổng hợp chi tiết →
+              </Link>
+            </div>
+
+            <div className="mt-3 overflow-x-auto">
+              <table className="w-full min-w-[640px] text-left text-xs sm:text-sm">
+                <thead>
+                  <tr className="border-b border-[var(--border-subtle)] text-[var(--text-muted)]">
+                    <th className="py-2 pr-2">#</th>
+                    <th className="py-2 pr-3">Tuyển thủ</th>
+                    <th className="px-2 py-2 text-center">Điểm đạt</th>
+                    <th className="px-2 py-2 text-center">Đã đấu</th>
+                    <th className="px-2 py-2 text-center">Còn lại</th>
+                    <th className="px-2 py-2 text-center">Đơn (T-B)</th>
+                    <th className="px-2 py-2 text-center">Đôi (T-B)</th>
+                    <th className="py-2 pl-2 text-right">Tỷ lệ</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {allPlayerStats.map((p, idx) => {
+                    const tm = teamMap.get(p.teamId);
+                    const remaining = Math.max(0, 21 - p.totalMatches);
+                    return (
+                      <tr
+                        key={p.playerId}
+                        className="border-b border-[var(--border-subtle)]/50 last:border-0 hover:bg-[var(--bg-page)]"
+                      >
+                        <td className="py-2.5 pr-2 font-bold text-[var(--text-muted)]">
+                          {idx + 1}
+                        </td>
+                        <td className="py-2.5 pr-3 font-bold">
+                          <Link
+                            href={`/players/${p.playerId}`}
+                            className="inline-flex items-center gap-2 hover:text-[var(--brand-purple)] hover:underline"
+                          >
+                            <span
+                              className="h-2.5 w-2.5 shrink-0 rounded-full"
+                              style={{ backgroundColor: tm?.color ?? "#2B6FD6" }}
+                            />
+                            <span>{p.fullName}</span>
+                            <span className="text-[11px] font-normal text-[var(--text-muted)]">
+                              ({tm?.name})
+                            </span>
+                          </Link>
+                        </td>
+                        <td className="px-2 py-2.5 text-center font-extrabold text-[var(--brand-purple)] dark:text-[var(--brand-yellow)]">
+                          {p.totalWins}
+                        </td>
+                        <td className="px-2 py-2.5 text-center">
+                          {p.totalMatches}
+                        </td>
+                        <td className="px-2 py-2.5 text-center text-[var(--text-muted)]">
+                          {remaining}
+                        </td>
+                        <td className="px-2 py-2.5 text-center">
+                          {p.singlesWins}-{p.singlesLosses}
+                        </td>
+                        <td className="px-2 py-2.5 text-center">
+                          {p.doublesWins}-{p.doublesLosses}
+                        </td>
+                        <td className="py-2.5 pl-2 text-right font-extrabold text-emerald-500">
+                          {p.winPct}%
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
       </main>
     </div>
   );

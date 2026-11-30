@@ -43,12 +43,13 @@ export default async function PublicSchedulePage() {
         subtitle={data?.season.settings.subtitle}
       />
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-        <h1 className="mb-4 text-xl font-extrabold">W2 · Lịch & Kết quả</h1>
+        <h1 className="mb-4 text-xl font-extrabold">Lịch thi đấu</h1>
         <ScheduleBrowser
           periods={publishedPeriods}
           teams={data?.teams ?? []}
           players={data?.players ?? []}
           matches={matchItems}
+          defaultStatus="scheduled"
         />
       </main>
     </div>

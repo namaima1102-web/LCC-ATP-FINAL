@@ -49,11 +49,13 @@ export function ScheduleBrowser({
   teams,
   players,
   matches,
+  defaultStatus = "all",
 }: {
   periods: PeriodOption[];
   teams: TeamOption[];
   players: PlayerOption[];
   matches: MatchItem[];
+  defaultStatus?: string;
 }) {
   const defaultPeriod =
     periods.find((p) => p.status === "published")?.id ??
@@ -64,7 +66,7 @@ export function ScheduleBrowser({
   const [teamId, setTeamId] = useState<string>("all");
   const [playerId, setPlayerId] = useState<string>("all");
   const [kind, setKind] = useState<string>("all");
-  const [status, setStatus] = useState<string>("all");
+  const [status, setStatus] = useState<string>(defaultStatus);
 
   const playerMap = useMemo(
     () => new Map(players.map((p) => [p.id, p])),
