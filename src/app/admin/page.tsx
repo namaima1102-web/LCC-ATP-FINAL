@@ -113,7 +113,7 @@ export default async function AdminDashboardPage() {
           b.winPct - a.winPct ||
           a.totalLosses - b.totalLosses
       )
-      .slice(0, 5);
+      .slice(0, 10);
   }
 
   const publishedPeriods =
@@ -271,7 +271,7 @@ export default async function AdminDashboardPage() {
             <section className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-5 lg:col-span-6">
               <div className="flex items-center justify-between">
                 <h2 className="text-base font-extrabold">
-                  Top 5 cầu thủ xuất sắc theo tiến độ
+                  Top 10 cầu thủ xuất sắc theo tiến độ
                 </h2>
                 <Link
                   href="/admin/progress"
