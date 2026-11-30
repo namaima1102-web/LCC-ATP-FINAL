@@ -287,6 +287,7 @@ export default async function AdminDashboardPage() {
                     <tr className="border-b border-[var(--border-subtle)] text-[var(--text-muted)]">
                       <th className="py-2 pr-2">#</th>
                       <th className="py-2 pr-3">Tuyển thủ</th>
+                      <th className="px-2 py-2 text-center">Điểm</th>
                       <th className="px-2 py-2 text-center">Đã đấu</th>
                       <th className="px-2 py-2 text-center">T-B</th>
                       <th className="py-2 pl-2 text-right">Tỷ lệ</th>
@@ -316,6 +317,9 @@ export default async function AdminDashboardPage() {
                                 ({tm?.name})
                               </span>
                             </span>
+                          </td>
+                          <td className="px-2 py-2.5 text-center font-bold text-[var(--brand-purple)] dark:text-[var(--brand-yellow)]">
+                            {p.ratingStart}
                           </td>
                           <td className="px-2 py-2.5 text-center">
                             {p.totalMatches}
