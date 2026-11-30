@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { PublicHeader } from "@/components/public/PublicHeader";
+import { TeamContributionCards } from "@/components/public/TeamContributionCards";
 import { computePeriodProgress, formatDateVN } from "@/lib/domain/progress";
 import {
   computePlayerStats,
@@ -335,6 +336,28 @@ export default async function HomePage() {
             </section>
           </div>
         </div>
+
+        {/* Bảng đóng góp điểm 4 đội */}
+        {data && (
+          <div className="flex flex-col gap-2.5">
+            <div className="flex items-center justify-between">
+              <h2 className="text-base font-extrabold">
+                Chi tiết điểm đạt được theo từng đội
+              </h2>
+              <Link
+                href="/standings"
+                className="text-xs font-semibold text-[var(--brand-blue)] hover:underline"
+              >
+                Xem bảng xếp hạng →
+              </Link>
+            </div>
+            <TeamContributionCards
+              teams={data.teams}
+              teamStandings={standings}
+              playerStats={allPlayerStats}
+            />
+          </div>
+        )}
 
         {/* Tiến độ & thành tích toàn bộ 16 cầu thủ */}
         {allPlayerStats.length > 0 && (

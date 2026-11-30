@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Fragment, useState } from "react";
+import { TeamContributionCards } from "@/components/public/TeamContributionCards";
 import type {
   PairStats,
   PlayerStats,
@@ -115,82 +116,12 @@ export function StandingsTabs({
 
       {tab === "summary" && (
         <div className="flex flex-col gap-5">
-          {/* Bảng đóng góp theo 4 đội (giống mẫu Ảnh 2) */}
-          <section className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-            {teams.map((team) => {
-              const members = playerStats
-                .filter((p) => p.teamId === team.id)
-                .sort((a, b) => b.ratingStart - a.ratingStart);
-              const ts = teamStandingMap.get(team.id);
-              const teamSinglesWins = ts?.singlesWins ?? 0;
-              const teamDoublesWins = Math.max(
-                0,
-                (ts?.points ?? 0) - teamSinglesWins
-              );
-
-              return (
-                <div
-                  key={team.id}
-                  className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)]"
-                >
-                  <div
-                    className="flex items-center justify-between px-3.5 py-2.5 text-xs font-extrabold text-white"
-                    style={{ backgroundColor: team.color ?? "#2B6FD6" }}
-                  >
-                    <span>{team.name}</span>
-                    <span>Tổng: {ts?.points ?? 0} điểm</span>
-                  </div>
-                  <table className="w-full text-left text-xs">
-                    <thead>
-                      <tr className="border-b border-[var(--border-subtle)] bg-[var(--bg-page)] text-[11px] text-[var(--text-muted)]">
-                        <th className="px-2.5 py-1.5">#</th>
-                        <th className="px-2 py-1.5">Thành viên</th>
-                        <th className="px-2 py-1.5 text-center">Thắng Đơn</th>
-                        <th className="px-2.5 py-1.5 text-center">Thắng Đôi</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {members.map((m, i) => (
-                        <tr
-                          key={m.playerId}
-                          className="border-b border-[var(--border-subtle)]/50"
-                        >
-                          <td className="px-2.5 py-2 text-[var(--text-muted)]">
-                            {i + 1}
-                          </td>
-                          <td className="px-2 py-2 font-bold">
-                            <Link
-                              href={`/players/${m.playerId}`}
-                              className="hover:text-[var(--brand-purple)] hover:underline"
-                            >
-                              {m.fullName}
-                            </Link>
-                          </td>
-                          <td className="px-2 py-2 text-center">
-                            {m.singlesWins}
-                          </td>
-                          <td className="px-2.5 py-2 text-center">
-                            {m.doublesWins}
-                          </td>
-                        </tr>
-                      ))}
-                      <tr className="bg-[var(--bg-page)] font-extrabold">
-                        <td className="px-2.5 py-2" colSpan={2}>
-                          Điểm đội (Đơn / Đôi)
-                        </td>
-                        <td className="px-2 py-2 text-center">
-                          {teamSinglesWins}
-                        </td>
-                        <td className="px-2.5 py-2 text-center">
-                          {teamDoublesWins}
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              );
-            })}
-          </section>
+          {/* Bảng đóng góp theo 4 đội */}
+          <TeamContributionCards
+            teams={teams}
+            teamStandings={teamStandings}
+            playerStats={playerStats}
+          />
 
           {/* Bảng tổng hợp chi tiết từng tuyển thủ nhóm theo đội (giống mẫu Ảnh 1) */}
           <section className="overflow-x-auto rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-card)] p-4">
